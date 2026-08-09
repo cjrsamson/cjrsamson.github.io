@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justine Samson — Projects</title>
+<meta name="description" content="Projects by Justine Samson: production AI voice agents and an analytics dashboard, a calorie tracking PWA, and a live speech translation app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E6E7E1;
+  --card:#F3F3EF;
+  --ink:#15170F;
+  --ink-2:#5C5F52;
+  --amber:#D9A21B;
+  --redline:#B4402C;
+  --rule:#C6C8BE;
+  --rule-hard:#9BA093;
+  --sans:'Overpass',system-ui,sans-serif;
+  --mono:'Overpass Mono',ui-monospace,monospace;
+  --serif:'Source Serif 4',Georgia,serif;
+  --pad:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    linear-gradient(rgba(21,23,15,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(21,23,15,.05) 1px,transparent 1px);
+  background-size:56px 56px;background-position:-1px -1px;
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.025em;line-height:.98}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.serif{font-family:var(--serif);font-size:1.14rem;line-height:1.6;color:#2C2F24}
+
+/* masthead */
+.masthead{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:50}
+.masthead .wrap{display:flex;gap:16px;align-items:baseline;justify-content:space-between;padding:13px var(--pad);flex-wrap:wrap}
+.mark{font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.mark span{color:var(--amber)}
+.masthead nav{display:flex;gap:20px;flex-wrap:wrap}
+.masthead nav a{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.masthead nav a:hover,.masthead nav a:focus-visible{color:var(--ink);border-bottom-color:var(--amber)}
+
+/* hero */
+.hero{padding:clamp(52px,9vw,110px) 0 clamp(36px,5vw,60px)}
+.hero .eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.hero .eyebrow::after{content:"";flex:1;height:1px;background:var(--rule-hard)}
+.hero h1{font-size:clamp(2.7rem,8.4vw,6.2rem);max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lede{margin:26px 0 0;max-width:50ch}
+
+.index{margin-top:46px;border-top:1px solid var(--rule-hard)}
+.index a{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--rule-hard);text-decoration:none;color:var(--ink);transition:background .18s,padding-left .18s}
+.index a:hover,.index a:focus-visible{background:rgba(217,162,27,.14);padding-left:10px}
+.index .n{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--amber);font-weight:700}
+.index .t{font-weight:800;font-size:1.3rem;letter-spacing:-.02em}
+.index .t small{display:block;font-weight:400;font-size:.86rem;letter-spacing:0;color:var(--ink-2);margin-top:2px}
+.index .s{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:right}
+.index .s.dev{color:var(--redline)}
+@media(max-width:640px){
+  .index a{grid-template-columns:36px 1fr;gap:12px}
+  .index .s{grid-column:2;text-align:left;margin-top:6px}
+}
+
+/* sheets */
+.sheet{padding:clamp(52px,8vw,96px) 0 clamp(28px,4vw,48px);border-top:2px solid var(--ink)}
+.sheet-no{font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.18em;color:var(--amber);display:block;margin-bottom:8px}
+.sheet h2{font-size:clamp(2.1rem,5.6vw,3.8rem)}
+.tagline{margin:16px 0 0;max-width:50ch;color:var(--ink-2);font-size:1.05rem}
+
+.why{border-left:3px solid var(--amber);padding:2px 0 2px 20px;max-width:60ch}
+.why .mono{display:block;margin-bottom:7px}
+.why p{margin:0}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule-hard);padding:6px 11px;color:var(--ink-2);background:var(--card)}
+
+/* stat strip */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--rule-hard);border:1px solid var(--rule-hard)}
+.stats div{background:var(--card);padding:20px 16px}
+.stats .fig{font-size:2.1rem;font-weight:900;letter-spacing:-.035em;line-height:1;display:block}
+.stats .cap{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:8px;display:block;line-height:1.4}
+
+/* media */
+.figrow{display:grid;gap:clamp(12px,2vw,20px);margin-top:clamp(26px,4vw,44px)}
+.figrow.two{grid-template-columns:repeat(2,1fr)}
+.figrow.three{grid-template-columns:repeat(3,1fr)}
+.figrow.share{grid-template-columns:1fr 1.05fr;align-items:start}
+@media(max-width:860px){.figrow.two,.figrow.share{grid-template-columns:1fr}}
+@media(max-width:640px){.figrow.three{grid-template-columns:1fr;max-width:420px;margin-inline:auto}}
+figure{margin:0}
+figure img{width:100%;display:block;border:1px solid var(--rule-hard);background:var(--card)}
+figcaption{font-family:var(--mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:9px;line-height:1.5}
+
+.vids{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,3vw,32px);max-width:900px;margin:clamp(26px,4vw,44px) auto 0}
+@media(max-width:700px){.vids{grid-template-columns:1fr;max-width:440px}}
+.vids video{width:100%;display:block;border:1px solid var(--rule-hard);background:#000}
+
+/* live agent panel */
+.agent{border:1px solid var(--ink);background:var(--card);padding:clamp(18px,2.6vw,26px);padding-bottom:2px;position:relative;margin-top:clamp(30px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.agent::after{content:"LIVE";position:absolute;top:-1px;right:-1px;background:var(--amber);color:var(--ink);font-family:var(--mono);font-weight:700;font-size:.6rem;letter-spacing:.18em;padding:5px 10px}
+.agent-text{flex:1 1 300px;min-width:0}
+.agent h3{font-size:1.3rem;margin-bottom:6px}
+.agent p{margin:0;font-size:.95rem;color:var(--ink-2);max-width:44ch}
+/* the transform makes this box the containing block, so the widget docks
+   in this corner instead of floating over the whole page */
+.agent-embed{flex:0 0 400px;position:relative;height:150px;transform:translateZ(0);will-change:transform}
+.agent-embed elevenlabs-convai{position:absolute;inset:0;display:block}
+.agent-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--rule-hard);padding:14px;line-height:1.5}
+.agent-embed.pending .agent-fallback{display:flex}
+@media(max-width:620px){
+  .agent{flex-direction:column;align-items:stretch}
+  .agent-text{flex:0 0 auto}
+  .agent-embed{flex:0 0 auto;width:100%}
+}
+
+/* subsection heading */
+.sub-head{margin-top:clamp(50px,7vw,90px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--rule-hard)}
+.sub-head h3{font-size:clamp(1.5rem,3.4vw,2.3rem)}
+.sub-head p{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:1.02rem}
+
+/* title block */
+.titleblock{margin-top:clamp(36px,5vw,60px);border:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);gap:1px}
+.titleblock div{background:var(--card);padding:13px 15px;min-height:74px}
+.titleblock dt{font-family:var(--mono);font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);margin-bottom:6px}
+.titleblock dd{margin:0;font-family:var(--mono);font-size:.76rem;font-weight:600;line-height:1.4}
+.titleblock dd.redline{color:var(--redline);font-weight:700}
+@media(max-width:860px){.titleblock{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.titleblock{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--ink);transition:background .18s,color .18s}
+.btn:hover,.btn:focus-visible{background:var(--amber);color:var(--ink)}
+.btn .arw{transition:transform .18s}
+.btn:hover .arw{transform:translateX(4px)}
+
+/* footer */
+footer{border-top:2px solid var(--ink);background:var(--ink);color:var(--paper);padding:clamp(44px,6vw,76px) 0 36px}
+footer h2{font-size:clamp(1.9rem,5vw,3rem)}
+footer .contact{display:flex;gap:clamp(20px,4vw,52px);flex-wrap:wrap;align-items:center;margin-top:30px;padding-top:26px;border-top:1px solid rgba(230,231,225,.28)}
+footer .contact a{color:var(--paper);text-decoration:none;border-bottom:1px solid var(--amber);font-family:var(--mono);font-size:.8rem;padding-bottom:3px}
+footer .contact a:hover,footer .contact a:focus-visible{color:var(--amber)}
+footer .foot-note{margin-top:34px;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(230,231,225,.5)}
+
+.rise{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="mark">Justine Samson<span>.</span></div>
+    <nav>
+      <a href="#venteeve">01 / Venteeve</a>
+      <a href="#tally">02 / Tally</a>
+      <a href="#bridgee">03 / BridgeeChat</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow mono rise">Doha, Qatar &nbsp;·&nbsp; AI &amp; automation projects</div>
+    <h1 class="rise">I build the things I <em>needed to exist.</em></h1>
+    <p class="serif lede rise">A business that kept missing calls. A weight goal I could not stick to. A mother-in-law I could not talk to. Three problems, three builds.</p>
+
+    <nav class="index rise" aria-label="Projects">
+      <a href="#venteeve"><span class="n">01</span><span class="t">Venteeve<small>Voice agents that answer business phones, and the dashboard behind them</small></span><span class="s">In production</span></a>
+      <a href="#tally"><span class="n">02</span><span class="t">Tally<small>Calorie tracker — photograph the plate, get the macros</small></span><span class="s">Live · try it</span></a>
+      <a href="#bridgee"><span class="n">03</span><span class="t">BridgeeChat<small>Live speech translation for a shared table</small></span><span class="s dev">In development</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===== 01 VENTEEVE ===== -->
+<section class="sheet" id="venteeve">
+  <div class="wrap">
+    <span class="sheet-no rise">Sheet 01 / 03</span>
+    <h2 class="rise">Venteeve</h2>
+    <p class="tagline rise">Production voice agents that answer calls, qualify leads, and book into live calendars.</p>
+
+    <div class="rise" style="margin-top:clamp(30px,4vw,48px)">
+      <div class="stats">
+        <div><span class="fig">487</span><span class="cap">calls handled</span></div>
+        <div><span class="fig">598<small style="font-size:1rem"> min</small></span><span class="cap">total talk time</span></div>
+        <div><span class="fig">74%</span><span class="cap">success rate</span></div>
+        <div><span class="fig">13</span><span class="cap">agents deployed</span></div>
+        <div><span class="fig">100+</span><span class="cap">daily calls · one client</span></div>
+      </div>
+      <ul class="chips">
+        <li>ElevenLabs</li><li>Twilio</li><li>Make.com</li><li>Cal.com</li><li>Airtable</li><li>Claude API</li><li>WhatsApp Cloud API</li>
+      </ul>
+    </div>
+
+    <div class="agent rise">
+      <div class="agent-text">
+        <h3>Talk to an agent I built</h3>
+        <p>This is a live agent, not a recording. Ask it anything.</p>
+      </div>
+      <div class="agent-embed" id="agentBox">
+        <elevenlabs-convai agent-id="Er7yxaC6CAXtA36zQI3N"></elevenlabs-convai>
+        <span class="agent-fallback mono">The agent could not load — it may be blocked by your network or ad blocker.</span>
+      </div>
+    </div>
+
+    <div class="sub-head rise">
+      <span class="sheet-no">Also built</span>
+      <h3>The agent analytics dashboard</h3>
+      <p>Building the agent is the easy half. Proving to a client that it worked is the other half — so I built the tool that does it.</p>
+    </div>
+
+    <div class="figrow rise">
+      <figure>
+        <img src="media/dash-overview.jpg" alt="Dashboard overview showing plan credit usage and KPI cards for total calls, talk time, average duration, success rate, bookings made, active agents and average credits per call, with a calls-per-day chart." loading="lazy">
+        <figcaption>Every agent, every call, one view</figcaption>
+      </figure>
+    </div>
+
+    <div class="figrow two rise">
+      <figure>
+        <img src="media/dash-analytics.jpg" alt="Analytics panels showing call outcome breakdown, credits spent per agent, evaluation criteria pass and fail rates, and data collection reliability by field." loading="lazy">
+        <figcaption>Evaluation scoring and data-capture reliability</figcaption>
+      </figure>
+      <figure>
+        <img src="media/dash-transcript.jpg" alt="An expanded conversation row showing the call summary, evaluation results, collected data fields, an audio player and the full chat-style transcript between agent and caller." loading="lazy">
+        <figcaption>Full transcript and audio for any call</figcaption>
+      </figure>
+    </div>
+
+    <div class="figrow share rise">
+      <figure>
+        <img src="media/dash-share.jpg" alt="Share dialog for creating a password-protected client link, with checkboxes selecting exactly which agents the client is allowed to see." loading="lazy">
+        <figcaption>Pick the agents a client may see — enforced server-side</figcaption>
+      </figure>
+      <figure>
+        <img src="media/dash-gate.jpg" alt="The password gate a client sees when opening a shared dashboard link." loading="lazy">
+        <figcaption>What the client gets: view-only, revocable</figcaption>
+      </figure>
+    </div>
+
+    <ul class="chips rise">
+      <li>API keys encrypted (AES-GCM)</li><li>Provider calls server-side only</li><li>Multi-tenant workspaces</li><li>Topic auto-discovery</li><li>Cost &amp; credit tracking</li>
+    </ul>
+
+    <dl class="titleblock rise">
+      <div><dt>Project</dt><dd>Venteeve — AI voice agents<br>+ analytics dashboard</dd></div>
+      <div><dt>Role</dt><dd>Design, build, integration,<br>deployment</dd></div>
+      <div><dt>Stack</dt><dd>ElevenLabs · Twilio<br>Make.com · Claude API</dd></div>
+      <div><dt>Status</dt><dd>In production</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== 02 TALLY ===== -->
+<section class="sheet" id="tally">
+  <div class="wrap">
+    <span class="sheet-no rise">Sheet 02 / 03</span>
+    <h2 class="rise">Tally</h2>
+    <p class="tagline rise">Photograph the plate, get the macros, move on. Nothing leaves your phone.</p>
+
+    <div class="figrow three rise">
+      <figure>
+        <img src="media/tally-1.jpg" alt="Tally home screen showing calories eaten against a daily target, macro rings for protein, carbs and fat, and two logged meals with photos." loading="lazy">
+        <figcaption>Daily view</figcaption>
+      </figure>
+      <figure>
+        <img src="media/tally-2.jpg" alt="Tally progress screen showing current weight against a goal, a four-day logging streak, and a bar chart of daily average calories." loading="lazy">
+        <figcaption>Progress and streak</figcaption>
+      </figure>
+      <figure>
+        <img src="media/tally-3.jpg" alt="Tally profile screen showing calculated resting burn, daily burn and macro targets, plus export and restore controls." loading="lazy">
+        <figcaption>Calculated targets · data export</figcaption>
+      </figure>
+    </div>
+
+    <div class="rise" style="margin-top:clamp(32px,4vw,50px)">
+      <div class="why">
+        <span class="mono">Why I built it</span>
+        <p class="serif">Every tracker I tried made logging feel like data entry. Thirty seconds per meal is enough friction to quit by week two.</p>
+      </div>
+      <ul class="chips">
+        <li>Preact</li><li>Installs as a PWA</li><li>Vercel serverless</li><li>Anthropic API</li><li>Local-first · no account</li>
+      </ul>
+      <a class="btn" href="https://tally-seven-jet.vercel.app/" target="_blank" rel="noopener">Open Tally <span class="arw">→</span></a>
+    </div>
+
+    <dl class="titleblock rise">
+      <div><dt>Project</dt><dd>Tally — calorie tracking PWA</dd></div>
+      <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
+      <div><dt>Stack</dt><dd>Preact · Vercel serverless<br>Anthropic API</dd></div>
+      <div><dt>Status</dt><dd>Live — open to try</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== 03 BRIDGEECHAT ===== -->
+<section class="sheet" id="bridgee">
+  <div class="wrap">
+    <span class="sheet-no rise">Sheet 03 / 03</span>
+    <h2 class="rise">BridgeeChat</h2>
+    <p class="tagline rise">Two people, one table, no shared language. Open a session, share the code, talk normally.</p>
+
+    <div class="vids rise">
+      <figure>
+        <video controls preload="none" playsinline poster="media/bridgee-family.jpg">
+          <source src="media/bridgee-family.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption>The first conversation that worked</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" playsinline poster="media/bridgee-restaurant.jpg">
+          <source src="media/bridgee-restaurant.mp4" type="video/mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption>Tested in a noisy restaurant</figcaption>
+      </figure>
+    </div>
+
+    <div class="rise" style="margin-top:clamp(32px,4vw,50px)">
+      <div class="why">
+        <span class="mono">Why I built it</span>
+        <p class="serif">My mother-in-law speaks Ukrainian. I do not. Passing a phone back and forth turns a conversation into a transaction — I wanted something that just sits on the table and listens.</p>
+      </div>
+      <ul class="chips">
+        <li>Join by session code</li><li>Speech in, speech out</li><li>Live transcript</li><li>No accounts</li><li>Messages expire in 24h</li>
+      </ul>
+    </div>
+
+    <dl class="titleblock rise">
+      <div><dt>Project</dt><dd>BridgeeChat — live speech<br>translation</dd></div>
+      <div><dt>Role</dt><dd>Sole designer and developer</dd></div>
+      <div><dt>Stack</dt><dd>Browser sessions · speech-to-text<br>translation · speech synthesis</dd></div>
+      <div><dt>Status</dt><dd class="redline">In development</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span class="mono rise" style="color:var(--amber);display:block;margin-bottom:14px">Contact</span>
+    <h2 class="rise">Get in touch.</h2>
+    <div class="contact rise">
+      <a href="mailto:cjrsamson@gmail.com">cjrsamson@gmail.com</a>
+      <a href="https://github.com/cjrsamson" target="_blank" rel="noopener">github.com/cjrsamson</a>
+      <span class="mono" style="color:rgba(230,231,225,.55)">Doha, Qatar</span>
+    </div>
+    <p class="foot-note">Justine Samson · Projects · 2026</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    els.forEach(function(el){el.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(en){
+    en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:0.05});
+  els.forEach(function(el){io.observe(el)});
+
+  // Show a message only if the widget script never upgraded the element.
+  setTimeout(function(){
+    var box=document.getElementById('agentBox');
+    if(!box) return;
+    var el=box.querySelector('elevenlabs-convai');
+    if(!el || !el.shadowRoot) box.classList.add('pending');
+  },6000);
+})();
+</script>
+</body>
+</html>
